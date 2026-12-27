@@ -1,3 +1,191 @@
-IyEvdXNyL2Jpbi9lbnYgbm9kZQovLyBEcmlmdCBLcmFsxLE6IFRva3lvIFVsdGltYXRlIOKAlCBtdWx0aXBsYXllciByZWxheSBzZXJ2ZXIgKHJvb21zICsgYXV0aG9yaXRhdGl2ZSB2YWxpZGF0aW9uKS4KLy8gUnVuOiBub2RlIHNlcnZlci9tdWx0aXBsYXllci1zZXJ2ZXIubWpzIFtwb3J0XSAgIChvciBNUF9QT1JUPTg4MDAgbm9kZSBzZXJ2ZXIvbXVsdGlwbGF5ZXItc2VydmVyLm1qcykKLy8gVGhlIHNpbmdsZS1maWxlIGdhbWUgc3RheXMgcGxheWFibGUgb2ZmbGluZTsgdGhpcyBzZXJ2ZXIgaXMgYW4gb3B0aW9uYWwgc2VwYXJhdGUgY29tcG9uZW50LgovLwovLyBQcm90b2NvbCAoSlNPTiBvdmVyIFdlYlNvY2tldCk6Ci8vICAgY29ubmVjdDogd3M6Ly9ob3N0OnBvcnQvP3Jvb209TkFNRSZuYW1lPUFMSUFTJmNhcj1zMTMmY29sb3I9JTIzYzExMjFmCi8vICAgc2VydmVyIC0+IGNsaWVudDoge3Q6J3dlbGNvbWUnLCBpZCwgcm9vbSwgdGljaywgcGxheWVyczpbLi4uXX0gfCB7dDonam9pbicsIHB9IHwge3Q6J2xlYXZlJywgaWR9Ci8vICAgICAgICAgICAgICAgICAgICAge3Q6J3NuYXAnLCB0aWNrLCBwbGF5ZXJzOlt7aWQsbmFtZSxjYXIsY29sb3IseCx5LHosaCx2LGRyaWZ0LHNjb3JlfV19Ci8vICAgICAgICAgICAgICAgICAgICAge3Q6J2NoYXQnLCBpZCwgbmFtZSwgdGV4dH0gfCB7dDoncG9uZycsIGN9IHwge3Q6J3Jvb21zJywgcm9vbXM6Wy4uLl19IHwge3Q6J2Vycm9yJywgY29kZSwgbXNnfQovLyAgICAgICAgICAgICAgICAgICAgIHt0OidydWxlcycsIHJ1bGVzOnt0aW1lLCB3ZWF0aGVyLCB0cmFmZmljfX0gfCB7dDoncmFjZScsIGR1cn0gIChyb29tIHNldHRpbmdzICsgb25saW5lIGRyaWZ0IHJhY2UsIHNlcnZlci1hdXRob3JpdGF0aXZlKQovLyAgICAgICAgICAgICAgICAgICAgIHt0OidyYWNlRW5kJywgcmVzdWx0Olt7aWQsbmFtZSxzY29yZX1dfSAgKHNlbnQgYnkgdGhlIHNlcnZlciB3aGVuIHRoZSByYWNlIHRpbWVyIGV4cGlyZXMpCi8vICAgY2xpZW50IC0+IHNlcnZlcjoge3Q6J3N0YXRlJywgeCwgeSwgeiwgaCwgdiwgZHJpZnQsIHB0c30gIChtYXggNTAgbXNnL3MsIHZhbGlkYXRlZCArIGNsYW1wZWQsIGFudGktdGVsZXBvcnQpCi8vICAgICAgICAgICAgICAgICAgICAge3Q6J2NoYXQnLCB0ZXh0fSAobWF4IDEgLyA3MDAgbXMsIDEyMCBjaGFycykgfCB7dDoncGluZycsIGN9IHwge3Q6J3Jvb21zJ30KLy8gICAgICAgICAgICAgICAgICAgICB7dDoncnVsZXMnLCBydWxlc30gfCB7dDoncmFjZScsIGR1cn0gIChkdXIgMzAuLjE4MCBzOyBzZXJ2ZXIgb3ducyB0aGUgdGltZXIgYW5kIHRoZSByYWNlIHNjb3JlcykKaW1wb3J0IHsgV2ViU29ja2V0U2VydmVyIH0gZnJvbSAnd3MnOwppbXBvcnQgaHR0cCBmcm9tICdub2RlOmh0dHAnOwoKY29uc3QgUE9SVCA9IE51bWJlcihwcm9jZXNzLmVudi5NUF9QT1JUIHx8IHByb2Nlc3MuYXJndlsyXSB8fCA4ODAwKTsKY29uc3QgTUFYX1BMQVlFUlMgPSA4LCBNQVhfU1BFRUQgPSA5MiwgV09STEQgPSA4MzAsIFRJQ0tfTVMgPSAxMDAsIFJPT01fRU1QVFlfVFRMID0gMzAwMDA7CmNvbnN0IE1BWF9NU0cgPSAyMDQ4LCBTVEFURV9NSU5fTVMgPSAyMCwgTUFYX1ZJT0xBVElPTlMgPSAxNSwgTUFYX1BUU19QRVJfTVNHID0gMjU7CmNvbnN0IENBUlMgPSBuZXcgU2V0KFsnczEzJywgJ2VnNicsICdhZTg2JywgJzE4MHN4JywgJ2tlaScsICdyMzQnLCAnZmQnLCAnanp4JywgJ2FscGVuJywgJ2V2bycsICdzMTUnLCAncm9hZHN0ZXInLCAnd2lkZScsICdmYXN0YmFjaycsICdtMycsICdhOTAnLCAnZHJhZycsICdndDUwMCddKTsKCmNvbnN0IHJvb21zID0gbmV3IE1hcCgpOyAvLyBpZCAtPiB7IGlkLCBwbGF5ZXJzOiBNYXA8aWQsIHBsYXllcj4sIGVtcHR5QXQgfQpsZXQgbmV4dElkID0gMSwgdGljayA9IDA7CmNvbnN0IHN0YXJ0ZWQgPSBEYXRlLm5vdygpOwoKZnVuY3Rpb24gbG9nKC4uLmEpIHsgaWYgKCFwcm9jZXNzLmVudi5NUF9RVUlFVCkgY29uc29sZS5sb2cobmV3IERhdGUoKS50b0lTT1N0cmluZygpLnNsaWNlKDExLCAxOSksIC4uLmEpOyB9CmNvbnN0IGNsYW1wID0gKHYsIGEsIGIpID0+IE1hdGgubWF4KGEsIE1hdGgubWluKGIsIHYpKTsKY29uc3QgbnVtID0gKHYpID0+ICh0eXBlb2YgdiA9PT0gJ251bWJlcicgJiYgTnVtYmVyLmlzRmluaXRlKHYpID8gdiA6IE5hTik7CmNvbnN0IGNsZWFuID0gKHMsIG1heCkgPT4gU3RyaW5nKHMgPT0gbnVsbCA/ICcnIDogcykucmVwbGFjZSgvW1x1MDAwMC1cdTAwMWZcdTAwN2Y8Pl0vZywgJycpLnRyaW0oKS5zbGljZSgwLCBtYXgpOwoKZnVuY3Rpb24gc2FuaXRpemVQYXJhbXModXJsKSB7CiAgY29uc3QgcSA9IG5ldyBVUkwodXJsLCAnaHR0cDovL3gnKS5zZWFyY2hQYXJhbXM7CiAgY29uc3Qgcm9vbSA9IChjbGVhbihxLmdldCgncm9vbScpLCAxNikucmVwbGFjZSgvW15BLVphLXowLTlfLV0vZywgJycpIHx8ICd0b2t5bycpOwogIGNvbnN0IG5hbWUgPSAoY2xlYW4ocS5nZXQoJ25hbWUnKSwgMTYpIHx8ICdTw7xyw7xjw7wnKTsKICBjb25zdCBjYXIgPSBDQVJTLmhhcyhxLmdldCgnY2FyJykpID8gcS5nZXQoJ2NhcicpIDogJ3MxMyc7CiAgY29uc3QgY20gPSAvXiM/WzAtOWEtZkEtRl17Nn0kLy50ZXN0KHEuZ2V0KCdjb2xvcicpIHx8ICcnKSA/IHEuZ2V0KCdjb2xvcicpIDogJyMzZjVmZDYnOwogIHJldHVybiB7IHJvb20sIG5hbWUsIGNhciwgY29sb3I6ICcjJyArIGNtLnJlcGxhY2UoJyMnLCAnJykudG9Mb3dlckNhc2UoKSB9Owp9CmZ1bmN0aW9uIHB1YihwLCBmdWxsID0gZmFsc2UpIHsKICBjb25zdCBvID0geyBpZDogcC5pZCwgbmFtZTogcC5uYW1lLCBjYXI6IHAuY2FyLCBjb2xvcjogcC5jb2xvciwgeDogK3AueC50b0ZpeGVkKDIpLCB5OiArcC55LnRvRml4ZWQoMiksIHo6ICtwLnoudG9GaXhlZCgyKSwgaDogK3AuaC50b0ZpeGVkKDMpLCB2OiArcC52LnRvRml4ZWQoMSksIGRyaWZ0OiArcC5kcmlmdC50b0ZpeGVkKDApLCBzY29yZTogcC5zY29yZSB9OwogIGlmIChmdWxsKSBvLmpvaW5lZEF0ID0gcC5qb2luZWRBdDsKICByZXR1cm4gbzsKfQpmdW5jdGlvbiBzZW5kKHAsIG9iaikgeyBpZiAocC53cy5yZWFkeVN0YXRlID09PSAxKSB7IHRyeSB7IHAud3Muc2VuZChKU09OLnN0cmluZ2lmeShvYmopKTsgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfSB9IH0KZnVuY3Rpb24gYnJvYWRjYXN0KHJvb20sIG9iaiwgZXhjZXB0ID0gbnVsbCkgeyBmb3IgKGNvbnN0IHAgb2Ygcm9vbS5wbGF5ZXJzLnZhbHVlcygpKSBpZiAocCAhPT0gZXhjZXB0KSBzZW5kKHAsIG9iaik7IH0KCmNvbnN0IFRJTUVTID0gbmV3IFNldChbJ21vcm5pbmcnLCAnbm9vbicsICdzdW5zZXQnLCAnZXZlbmluZycsICduaWdodCcsICdkYXduJ10pOwpjb25zdCBXRUFUSEVSUyA9IG5ldyBTZXQoWydjbGVhcicsICdjbG91ZHknLCAnbGlnaHRfcmFpbicsICdoZWF2eV9yYWluJywgJ2FmdGVyX3JhaW4nXSk7CmZ1bmN0aW9uIHNhbml0aXplUnVsZXMocikgewogIGNvbnN0IG8gPSB7fTsgaWYgKCFyIHx8IHR5cGVvZiByICE9PSAnb2JqZWN0JykgcmV0dXJuIG87CiAgaWYgKFRJTUVTLmhhcyhyLnRpbWUpKSBvLnRpbWUgPSByLnRpbWU7CiAgaWYgKFdFQVRIRVJTLmhhcyhyLndlYXRoZXIpKSBvLndlYXRoZXIgPSByLndlYXRoZXI7CiAgaWYgKHR5cGVvZiByLnRyYWZmaWMgPT09ICdudW1iZXInICYmIE51bWJlci5pc0Zpbml0ZShyLnRyYWZmaWMpKSBvLnRyYWZmaWMgPSBjbGFtcChyLnRyYWZmaWMsIDAsIDEuNSk7CiAgcmV0dXJuIG87Cn0KZnVuY3Rpb24gcmFjZVJlc3VsdChyb29tKSB7CiAgcmV0dXJuIFsuLi5yb29tLnBsYXllcnMudmFsdWVzKCldLm1hcChxID0+ICh7IGlkOiBxLmlkLCBuYW1lOiBxLm5hbWUsIHNjb3JlOiBNYXRoLnJvdW5kKHEucmFjZVNjb3JlIHx8IDApIH0pKS5zb3J0KChhLCBiKSA9PiBiLnNjb3JlIC0gYS5zY29yZSk7Cn0KZnVuY3Rpb24gZW5kUmFjZShyb29tKSB7CiAgaWYgKCFyb29tLnJhY2UpIHJldHVybjsKICBjb25zdCByZXMgPSByYWNlUmVzdWx0KHJvb20pOyByb29tLnJhY2UgPSBudWxsOwogIGZvciAoY29uc3QgcSBvZiByb29tLnBsYXllcnMudmFsdWVzKCkpIHEucmFjZVNjb3JlID0gMDsKICBicm9hZGNhc3Qocm9vbSwgeyB0OiAncmFjZUVuZCcsIHJlc3VsdDogcmVzIH0pOwogIGxvZygncmFjZSBlbmQgcm9vbT0nICsgcm9vbS5pZCwgJ3dpbm5lcj0nICsgKHJlc1swXSA/IHJlc1swXS5uYW1lICsgJyAnICsgcmVzWzBdLnNjb3JlIDogJy0nKSk7Cn0KZnVuY3Rpb24gbGVhdmUocCkgewogIGNvbnN0IHJvb20gPSByb29tcy5nZXQocC5yb29tKTsgaWYgKCFyb29tKSByZXR1cm47CiAgcm9vbS5wbGF5ZXJzLmRlbGV0ZShwLmlkKTsKICBicm9hZGNhc3Qocm9vbSwgeyB0OiAnbGVhdmUnLCBpZDogcC5pZCB9KTsKICBpZiAocm9vbS5wbGF5ZXJzLnNpemUgPT09IDApIHsgcm9vbS5lbXB0eUF0ID0gRGF0ZS5ub3coKTsgfQogIGxvZygnbGVhdmUnLCBwLm5hbWUsICdyb29tPScgKyByb29tLmlkLCAncGxheWVycz0nICsgcm9vbS5wbGF5ZXJzLnNpemUpOwp9CgpmdW5jdGlvbiBvbk1lc3NhZ2UocCwgcmF3KSB7CiAgY29uc3QgdGV4dCA9IFN0cmluZyhyYXcpOyBpZiAodGV4dC5sZW5ndGggPiBNQVhfTVNHKSByZXR1cm47CiAgbGV0IG07IHRyeSB7IG0gPSBKU09OLnBhcnNlKHRleHQpOyB9IGNhdGNoIChfKSB7IHJldHVybjsgfQogIGlmICghbSB8fCB0eXBlb2YgbSAhPT0gJ29iamVjdCcpIHJldHVybjsKICBjb25zdCBub3cgPSBEYXRlLm5vdygpOyBjb25zdCByb29tID0gcm9vbXMuZ2V0KHAucm9vbSk7CiAgaWYgKG0udCA9PT0gJ3BpbmcnKSB7IHNlbmQocCwgeyB0OiAncG9uZycsIGM6IG0uYyA9PT0gdW5kZWZpbmVkID8gMCA6IG0uYyB9KTsgcmV0dXJuOyB9CiAgaWYgKG0udCA9PT0gJ3Jvb21zJykgeyBzZW5kKHAsIHsgdDo
-[1 lines (5293 chars) cut. The tool already ran. To read them: read_tool_output {"id":"tre3ZNm2MiY","field":"stdout","offset":6567}]
-TVNHIH0pOwp3c3Mub24oJ2Nvbm5lY3Rpb24nLCAod3MsIHJlcSkgPT4gewogIGNvbnN0IHsgcm9vbTogcm9vbUlkLCBuYW1lLCBjYXIsIGNvbG9yIH0gPSBzYW5pdGl6ZVBhcmFtcyhyZXEudXJsKTsKICBsZXQgcm9vbSA9IHJvb21zLmdldChyb29tSWQpOwogIGlmIChyb29tICYmIHJvb20ucGxheWVycy5zaXplID49IE1BWF9QTEFZRVJTKSB7IHRyeSB7IHdzLnNlbmQoSlNPTi5zdHJpbmdpZnkoeyB0OiAnZXJyb3InLCBjb2RlOiAnRlVMTCcsIG1zZzogJ09kYSBkb2x1ICgnICsgTUFYX1BMQVlFUlMgKyAnKScgfSkpOyB9IGNhdGNoIChfKSB7IC8qIGlnbm9yZSAqLyB9IHdzLmNsb3NlKDQwMDEsICdyb29tIGZ1bGwnKTsgcmV0dXJuOyB9CiAgaWYgKCFyb29tKSB7IHJvb20gPSB7IGlkOiByb29tSWQsIHBsYXllcnM6IG5ldyBNYXAoKSwgZW1wdHlBdDogbnVsbCwgY3JlYXRlZEF0OiBEYXRlLm5vdygpLCBydWxlczogeyB0aW1lOiAnbmlnaHQnLCB3ZWF0aGVyOiAnY2xlYXInLCB0cmFmZmljOiAxIH0sIHJhY2U6IG51bGwgfTsgcm9vbXMuc2V0KHJvb21JZCwgcm9vbSk7IH0KICByb29tLmVtcHR5QXQgPSBudWxsOwogIGNvbnN0IG5vdyA9IERhdGUubm93KCk7CiAgY29uc3QgcCA9IHsgaWQ6IG5leHRJZCsrLCBuYW1lLCBjYXIsIGNvbG9yLCByb29tOiByb29tSWQsIHdzLCB4OiAwLCB5OiAwLCB6OiAyMCwgaDogMCwgdjogMCwgZHJpZnQ6IDAsIHNjb3JlOiAwLCByYWNlU2NvcmU6IDAsIHBvc0F0OiBub3csIHN0YXRlQXQ6IDAsIGNoYXRBdDogMCwgdmlvbGF0aW9uczogMCwgam9pbmVkQXQ6IG5vdyB9OwogIHJvb20ucGxheWVycy5zZXQocC5pZCwgcCk7CiAgc2VuZChwLCB7IHQ6ICd3ZWxjb21lJywgaWQ6IHAuaWQsIHJvb206IHJvb21JZCwgdGljaywgcnVsZXM6IHJvb20ucnVsZXMsIHJhY2U6IHJvb20ucmFjZSwgcGxheWVyczogWy4uLnJvb20ucGxheWVycy52YWx1ZXMoKV0ubWFwKHEgPT4gcHViKHEsIHRydWUpKSB9KTsKICBicm9hZGNhc3Qocm9vbSwgeyB0OiAnam9pbicsIHA6IHB1YihwLCB0cnVlKSB9LCBwKTsKICBsb2coJ2pvaW4nLCBuYW1lLCAnIycgKyBwLmlkLCAncm9vbT0nICsgcm9vbUlkLCAncGxheWVycz0nICsgcm9vbS5wbGF5ZXJzLnNpemUpOwogIHdzLm9uKCdtZXNzYWdlJywgKGRhdGEpID0+IHsgdHJ5IHsgb25NZXNzYWdlKHAsIGRhdGEpOyB9IGNhdGNoIChlKSB7IGxvZygnbXNnIGVycm9yJywgZS5tZXNzYWdlKTsgfSB9KTsKICB3cy5vbignY2xvc2UnLCAoKSA9PiBsZWF2ZShwKSk7CiAgd3Mub24oJ2Vycm9yJywgKCkgPT4geyB0cnkgeyB3cy50ZXJtaW5hdGUoKTsgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfSB9KTsKfSk7CgpzZXRJbnRlcnZhbCgoKSA9PiB7CiAgdGljaysrOwogIGZvciAoY29uc3Qgcm9vbSBvZiByb29tcy52YWx1ZXMoKSkgewogICAgaWYgKHJvb20ucGxheWVycy5zaXplID09PSAwKSBjb250aW51ZTsKICAgIGlmIChyb29tLnJhY2UgJiYgRGF0ZS5ub3coKSA+PSByb29tLnJhY2UuZW5kc0F0KSBlbmRSYWNlKHJvb20pOwogICAgY29uc3QgcGxheWVycyA9IFsuLi5yb29tLnBsYXllcnMudmFsdWVzKCldLm1hcChxID0+IHB1YihxKSk7CiAgICBjb25zdCBzbmFwID0gSlNPTi5zdHJpbmdpZnkoeyB0OiAnc25hcCcsIHRpY2ssIHBsYXllcnMgfSk7CiAgICBmb3IgKGNvbnN0IHEgb2Ygcm9vbS5wbGF5ZXJzLnZhbHVlcygpKSBpZiAocS53cy5yZWFkeVN0YXRlID09PSAxKSB7IHRyeSB7IHEud3Muc2VuZChzbmFwKTsgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfSB9CiAgfQp9LCBUSUNLX01TKS51bnJlZigpOwoKc2V0SW50ZXJ2YWwoKCkgPT4gewogIGNvbnN0IG5vdyA9IERhdGUubm93KCk7CiAgZm9yIChjb25zdCBbaWQsIHJvb21dIG9mIHJvb21zKSB7CiAgICBpZiAocm9vbS5wbGF5ZXJzLnNpemUgPT09IDAgJiYgcm9vbS5lbXB0eUF0ICYmIG5vdyAtIHJvb20uZW1wdHlBdCA+IFJPT01fRU1QVFlfVFRMKSB7IHJvb21zLmRlbGV0ZShpZCk7IGxvZygncm9vbSByZW1vdmVkJywgaWQpOyB9CiAgfQogIGZvciAoY29uc3Qgcm9vbSBvZiByb29tcy52YWx1ZXMoKSkgZm9yIChjb25zdCBwIG9mIHJvb20ucGxheWVycy52YWx1ZXMoKSkgeyBpZiAocC53cy5yZWFkeVN0YXRlICE9PSAxKSBsZWF2ZShwKTsgfQp9LCA1MDAwKS51bnJlZigpOwoKc2VydmVyLmxpc3RlbihQT1JULCAoKSA9PiB7IGxvZygnRHJpZnQgS3JhbMSxIE1QIHN1bnVjdXN1IGhhesSxcjogd3M6Ly9sb2NhbGhvc3Q6JyArIFBPUlQgKyAnICAoc3RhdHVzOiBodHRwOi8vbG9jYWxob3N0OicgKyBQT1JUICsgJy9zdGF0dXMpJyk7IH0pOwpmb3IgKGNvbnN0IHNpZyBvZiBbJ1NJR0lOVCcsICdTSUdURVJNJ10pIHByb2Nlc3Mub24oc2lnLCAoKSA9PiB7IHRyeSB7IHdzcy5jbG9zZSgpOyBzZXJ2ZXIuY2xvc2UoKTsgfSBjYXRjaCAoXykgeyAvKiBpZ25vcmUgKi8gfSBwcm9jZXNzLmV4aXQoMCk7IH0pOwo=
+#!/usr/bin/env node
+// Drift Kralı: Tokyo Ultimate — multiplayer relay server (rooms + authoritative validation).
+// Run: node server/multiplayer-server.mjs [port]   (or MP_PORT=8800 node server/multiplayer-server.mjs)
+// The single-file game stays playable offline; this server is an optional separate component.
+//
+// Protocol (JSON over WebSocket):
+//   connect: ws://host:port/?room=NAME&name=ALIAS&car=s13&color=%23c1121f
+//   server -> client: {t:'welcome', id, room, tick, players:[...]} | {t:'join', p} | {t:'leave', id}
+//                     {t:'snap', tick, players:[{id,name,car,color,x,y,z,h,v,drift,score}]}
+//                     {t:'chat', id, name, text} | {t:'pong', c} | {t:'rooms', rooms:[...]} | {t:'error', code, msg}
+//                     {t:'rules', rules:{time, weather, traffic}} | {t:'race', dur}  (room settings + online drift race, server-authoritative)
+//                     {t:'raceEnd', result:[{id,name,score}]}  (sent by the server when the race timer expires)
+//   client -> server: {t:'state', x, y, z, h, v, drift, pts}  (max 50 msg/s, validated + clamped, anti-teleport)
+//                     {t:'chat', text} (max 1 / 700 ms, 120 chars) | {t:'ping', c} | {t:'rooms'}
+//                     {t:'rules', rules} | {t:'race', dur}  (dur 30..180 s; server owns the timer and the race scores)
+import { WebSocketServer } from 'ws';
+import http from 'node:http';
+
+const PORT = Number(process.env.PORT || process.env.MP_PORT || process.argv[2] || 8800);
+const MAX_PLAYERS = 8, MAX_SPEED = 92, WORLD = 830, TICK_MS = 100, ROOM_EMPTY_TTL = 30000;
+const MAX_MSG = 2048, STATE_MIN_MS = 20, MAX_VIOLATIONS = 15, MAX_PTS_PER_MSG = 25;
+const CARS = new Set(['s13', 'eg6', 'ae86', '180sx', 'kei', 'r34', 'fd', 'jzx', 'alpen', 'evo', 's15', 'roadster', 'wide', 'fastback', 'm3', 'a90', 'drag', 'gt500']);
+
+const rooms = new Map(); // id -> { id, players: Map<id, player>, emptyAt }
+let nextId = 1, tick = 0;
+const started = Date.now();
+
+function log(...a) { if (!process.env.MP_QUIET) console.log(new Date().toISOString().slice(11, 19), ...a); }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : NaN);
+const clean = (s, max) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, max);
+
+function sanitizeParams(url) {
+  const q = new URL(url, 'http://x').searchParams;
+  const room = (clean(q.get('room'), 16).replace(/[^A-Za-z0-9_-]/g, '') || 'tokyo');
+  const name = (clean(q.get('name'), 16) || 'Sürücü');
+  const car = CARS.has(q.get('car')) ? q.get('car') : 's13';
+  const cm = /^#?[0-9a-fA-F]{6}$/.test(q.get('color') || '') ? q.get('color') : '#3f5fd6';
+  return { room, name, car, color: '#' + cm.replace('#', '').toLowerCase() };
+}
+function pub(p, full = false) {
+  const o = { id: p.id, name: p.name, car: p.car, color: p.color, x: +p.x.toFixed(2), y: +p.y.toFixed(2), z: +p.z.toFixed(2), h: +p.h.toFixed(3), v: +p.v.toFixed(1), drift: +p.drift.toFixed(0), score: p.score };
+  if (full) o.joinedAt = p.joinedAt;
+  return o;
+}
+function send(p, obj) { if (p.ws.readyState === 1) { try { p.ws.send(JSON.stringify(obj)); } catch (_) { /* ignore */ } } }
+function broadcast(room, obj, except = null) { for (const p of room.players.values()) if (p !== except) send(p, obj); }
+
+const TIMES = new Set(['morning', 'noon', 'sunset', 'evening', 'night', 'dawn']);
+const WEATHERS = new Set(['clear', 'cloudy', 'light_rain', 'heavy_rain', 'after_rain']);
+function sanitizeRules(r) {
+  const o = {}; if (!r || typeof r !== 'object') return o;
+  if (TIMES.has(r.time)) o.time = r.time;
+  if (WEATHERS.has(r.weather)) o.weather = r.weather;
+  if (typeof r.traffic === 'number' && Number.isFinite(r.traffic)) o.traffic = clamp(r.traffic, 0, 1.5);
+  return o;
+}
+function raceResult(room) {
+  return [...room.players.values()].map(q => ({ id: q.id, name: q.name, score: Math.round(q.raceScore || 0) })).sort((a, b) => b.score - a.score);
+}
+function endRace(room) {
+  if (!room.race) return;
+  const res = raceResult(room); room.race = null;
+  for (const q of room.players.values()) q.raceScore = 0;
+  broadcast(room, { t: 'raceEnd', result: res });
+  log('race end room=' + room.id, 'winner=' + (res[0] ? res[0].name + ' ' + res[0].score : '-'));
+}
+function leave(p) {
+  const room = rooms.get(p.room); if (!room) return;
+  room.players.delete(p.id);
+  broadcast(room, { t: 'leave', id: p.id });
+  if (room.players.size === 0) { room.emptyAt = Date.now(); }
+  log('leave', p.name, 'room=' + room.id, 'players=' + room.players.size);
+}
+
+function onMessage(p, raw) {
+  const text = String(raw); if (text.length > MAX_MSG) return;
+  let m; try { m = JSON.parse(text); } catch (_) { return; }
+  if (!m || typeof m !== 'object') return;
+  const now = Date.now(); const room = rooms.get(p.room);
+  if (m.t === 'ping') { send(p, { t: 'pong', c: m.c === undefined ? 0 : m.c }); return; }
+  if (m.t === 'rooms') { send(p, { t: 'rooms', rooms: roomList() }); return; }
+  if (m.t === 'rules') {
+    if (!room) return;
+    // only the room's longest-present player may change the room rules
+    const first = [...room.players.values()].sort((a, b) => a.joinedAt - b.joinedAt)[0];
+    if (first !== p) { send(p, { t: 'error', code: 'RULES', msg: 'Oda ayarlárınıs sadece oda kurucusu değiştirebilir.' }); return; }
+    room.rules = { ...room.rules, ...sanitizeRules(m.rules) };
+    broadcast(room, { t: 'rules', rules: room.rules }); return;
+  }
+  if (m.t === 'race') {
+    if (!room || room.race) return;
+    const dur = clamp(Math.round(num(m.dur) || 60), 30, 180);
+    room.race = { startAt: now, endsAt: now + dur * 1000, dur, target: 3000 };
+    for (const q of room.players.values()) q.raceScore = 0;
+    broadcast(room, { t: 'race', startAt: room.race.startAt, endsAt: room.race.endsAt, dur, target: room.race.target });
+    log('race start room=' + room.id, dur + 's', 'players=' + room.players.size);
+    return;
+  }
+  if (m.t === 'chat') {
+    if (now - (p.chatAt || 0) < 700) return; p.chatAt = now;
+    const s = clean(m.text, 120); if (!s || )room) return;
+    broadcast(room, { t: 'chat', id: p.id, name: p.name, text: s }); return;
+  }
+  if (m.t === 'state') {
+    if (now - p.stateAt < STATE_MIN_MS) return;
+    p.stateAt = now;
+    const x = num(m.x), z = num(m.;); if (Number.isNaN(x) || Number.isNaN(z)) return;
+    const dt = Math.max(0.02, (now - p.posAt) / 1000);
+    // authoritative clamp: world bounds, height, heading, speed, drift angle
+    const cx = clamp(x, -WORLD, WORLF), cz = clamp(z, -WORLD, WORLF),
+        maxDist = MAX_SPEED * dt * 1.8 + 8; // generous for lag, blocks teleports / speed hacks
+    if (!p.posInit) {
+      // first valid state of a player sets the spawn position (values are still clamped above)
+      p.posInit = true; p.x = cx; p.z = cz; p.posAt = now; p.y = clamp(num(m.y) || 0, 0, 80);
+      p.h = ((num(m.h) || 0) % (Math.PI * 2)); p.v = clamp(num(m.v) || 0, 0, MAX_SPEED); p.drift = clamp(num(m.drift) || 0, 0, 90);
+    } else if (dist > maxDist) {
+      p.violations++;
+      if (p.violations > MAX_VIOLATIONS) { send(p, { t: 'error', code: 'KICKED', msg: 'Geçurawıs hareket verisi' }); try { p.ws.close(4008, 'invalid movement'); } catch (_) { /* ignore */ } return;
+      }
+    } else {
+      p.x = cx; p.z = cz; p.posAt = now;
+      p.y = clamp(num(m.y) || 0, 0, 80);
+      p.h = ((num(m.h) || 0) % (Math.PI * 2));
+      p.v = clamp(num(m.v"�|| 0, 0, MAX_SPEED);
+      p.drift = clamp(num(m.drift) || 0, 0, 90);
+    }
+    // score is never trusted as a cumulative total: the server adds a rate-limited amount only
+    const pts = clamp(Math.floor(num(m.pts) || 0), 0, MAX_PTS_PER_MSG);
+    p.score += pts;
+    if (room && room.race && now < room.race.endsAt) room.raceScore = (p.raceScore || 0) + pts;
+    // a valid receiver also accepts an empty state at join (posAt init)
+    if (!p.posAt) p.posAt = now;
+    return;
+  }
+}
+
+function roomList() { return [...rooms.values()].filter(r => r.players.size > 0).map(r => ({ id: r.id, players: r.players.size, max: MAX_PLAYERS })); }
+
+const server = http.createServer!�(players || response object) => {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/status') {
+    res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
+    res .send(JSON.stringify({ oky: true, name: 'drift-krali-mp', port: PORT, rooms: roomList(), players: [...rooms.values()].reduce((s, r"�=> s + r.players.size, 0), tick, uptime: Math.round((Date.now() - started) / 1000), version: 1 }));
+    return;
+  }
+  if (url.pathname === '/')  { res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Drift Kralı MP relay. WebSocket: ws://host:' + PORT + '/?room=NAME&name=ALIAS&car=s13&color=%23c1121f  |  GET /status'); return; }
+  res.writehead(404); res.end();
+}
+
+const wss = new WebSocketServer({ server: server, maxPayload: MAX_MSG });
+wss.on('connection', (ws, req) => {
+  const { room: roomId, name, car, color } = sanitizeParams(req.url);
+  let room = rooms.get(roomId);
+  if (room && room.players.size >= MAX_PLAYERS) { try { ws.send(JSON.stringify({ t: 'error', code: 'FULL', msg: 'Oda dolu (' + MAX_PLAYERS + ')' })); } catch (_) { /* ignore */ } ws.close(4001, 'room full'); return; }
+  if (!room) { room = { id: roomId, players: new Map(), emptyAt: null, createdAt: Date.now(), rules: { time: 'night', weather: 'clear', traffic: 1 }, race: null }; rooms.set(roomId, room); }
+  room.emptyAt = null;
+  const now = Date.now();
+  const p = { id: nextId++, name, car, color, room: roomId, ws, x: 0, y: 0, z: 20, h: 0, v: 0, drift: 0, score: 0, raceScore: 0, posAt: now, stateAt: 0, chatAt: 0, violations: 0, joinedAt: now };
+  room.players.set(p.id, p);
+  send(p, { t: 'welcome', id: p.id, room: roomId, tick, rules: room.rules, race: room.race, players: [...room.players.values()].map(q => pub(q, true)) });
+  broadcast(room, { t: 'join', p: pub(p, true) }, p);
+  log('join', name, '#' + p.id, 'room=' + roomId, 'players=' + room.players.size);
+  ws.on('message', (data) => { try { onMessage(p, data); } catch (e) { log('msg error', e.message); } });
+  ws.on('close', () => leave(p));
+  ws.on('error', () => { try { ws.terminate(); } catch (_) { /* ignore */ } });
+});
+
+setInterval(() => {
+  tick++;
+  for (const room of rooms.values()) {
+    if (room.players.size === 0) continue;
+    if (room.race && Date.now() >= room.race.endsAt) endRace(room);
+    const players = [...room.players.values()].map(q => pub(q));
+    const snap = JSON.stringify({ t: 'snap', tick, players });
+    for (const q of room.players.values()) if (q.ws.readyState === 1) { try { q.ws.send(snap); } catch (_) { /* ignore */ } }
+  }
+}, TICK_MS).unref();
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, room] of rooms) {
+    if (room.players.size === 0 && room.emptyAt && now - room.emptyAt > ROOM_EMPTY_TTL) { rooms.delete(id); log('room removed', id); }
+  }
+  for (const room of rooms.values()) for (const p of room.players.values()) {
+    if (p.ws.readyState !== 1) leave(p);
+  }
+}, 5000).unref();
+
+server.listen(PORT, () => { log('Drift Kralı MP sunucusu hazır: ws://localhost:' + PORT + '  (status: http://localhost:' + PORT + '/status)'); });
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { wss.close(); server.close(); } catch (_) { /* ignore */ } process.exit(0); });
