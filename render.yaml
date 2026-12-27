@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: drift-krali-tokyo-mp
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: node multiplayer-server.mjs
+    healthCheckPath: /status
+    envVars:
+      - key: MP_PORT
+        value: 10000
+      - key: MP_QUIET
+        value: "0"
