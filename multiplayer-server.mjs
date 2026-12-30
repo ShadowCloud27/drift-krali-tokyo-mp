@@ -84,7 +84,7 @@ function onMessage(p, raw) {
     if (!room) return;
     // only the room's longest-present player may change the room rules
     const first = [...room.players.values()].sort((a, b) => a.joinedAt - b.joinedAt)[0];
-    if (first !== p) { send(p, { t: 'error', code: 'RULES', msg: 'Oda ayarlárınıs sadece oda kurucusu değiştirebilir.' }); return; }
+    if (first !== p) { send(p, { t: 'error', code: 'RULES', msg: 'Oda ayarlarını sadece oda kurucusu değiştirebilir.' }); return; }
     room.rules = { ...room.rules, ...sanitizeRules(m.rules) };
     broadcast(room, { t: 'rules', rules: room.rules }); return;
   }
@@ -99,36 +99,35 @@ function onMessage(p, raw) {
   }
   if (m.t === 'chat') {
     if (now - (p.chatAt || 0) < 700) return; p.chatAt = now;
-    const s = clean(m.text, 120); if (!s || )room) return;
+    const s = clean(m.text, 120); if (!s || !room) return;
     broadcast(room, { t: 'chat', id: p.id, name: p.name, text: s }); return;
   }
   if (m.t === 'state') {
-    if (now - p.stateAt < STATE_MIN_MS) return;
-    p.stateAt = now;
-    const x = num(m.x), z = num(m.;); if (Number.isNaN(x) || Number.isNaN(z)) return;
+    if (now - p.stateAt < STATE_MIN_MS) return; p.stateAt = now;
+    const x = num(m.x), z = num(m.z); if (Number.isNaN(x) || Number.isNaN(z)) return;
     const dt = Math.max(0.02, (now - p.posAt) / 1000);
     // authoritative clamp: world bounds, height, heading, speed, drift angle
-    const cx = clamp(x, -WORLD, WORLF), cz = clamp(z, -WORLD, WORLF),
-        maxDist = MAX_SPEED * dt * 1.8 + 8; // generous for lag, blocks teleports / speed hacks
+    const cx = clamp(x, -WORLD, WORLD), cz = clamp(z, -WORLD, WORLD);
+    const dist = Math.hypot(cx - p.x, cz - p.z);
+    const maxDist = MAX_SPEED * dt * 1.8 + 8; // generous for lag, blocks teleports / speed hacks
     if (!p.posInit) {
       // first valid state of a player sets the spawn position (values are still clamped above)
       p.posInit = true; p.x = cx; p.z = cz; p.posAt = now; p.y = clamp(num(m.y) || 0, 0, 80);
       p.h = ((num(m.h) || 0) % (Math.PI * 2)); p.v = clamp(num(m.v) || 0, 0, MAX_SPEED); p.drift = clamp(num(m.drift) || 0, 0, 90);
     } else if (dist > maxDist) {
       p.violations++;
-      if (p.violations > MAX_VIOLATIONS) { send(p, { t: 'error', code: 'KICKED', msg: 'Geçurawıs hareket verisi' }); try { p.ws.close(4008, 'invalid movement'); } catch (_) { /* ignore */ } return;
-      }
+      if (p.violations > MAX_VIOLATIONS) { send(p, { t: 'error', code: 'KICKED', msg: 'Geçersiz hareket verisi' }); try { p.ws.close(4008, 'invalid movement'); } catch (_) { /* ignore */ } return; }
     } else {
       p.x = cx; p.z = cz; p.posAt = now;
       p.y = clamp(num(m.y) || 0, 0, 80);
       p.h = ((num(m.h) || 0) % (Math.PI * 2));
-      p.v = clamp(num(m.v"�|| 0, 0, MAX_SPEED);
+      p.v = clamp(num(m.v) || 0, 0, MAX_SPEED);
       p.drift = clamp(num(m.drift) || 0, 0, 90);
     }
     // score is never trusted as a cumulative total: the server adds a rate-limited amount only
     const pts = clamp(Math.floor(num(m.pts) || 0), 0, MAX_PTS_PER_MSG);
     p.score += pts;
-    if (room && room.race && now < room.race.endsAt) room.raceScore = (p.raceScore || 0) + pts;
+    if (room && room.race && now < room.race.endsAt) p.raceScore = (p.raceScore || 0) + pts;
     // a valid receiver also accepts an empty state at join (posAt init)
     if (!p.posAt) p.posAt = now;
     return;
@@ -137,18 +136,18 @@ function onMessage(p, raw) {
 
 function roomList() { return [...rooms.values()].filter(r => r.players.size > 0).map(r => ({ id: r.id, players: r.players.size, max: MAX_PLAYERS })); }
 
-const server = http.createServer!�(players || response object) => {
+const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/status') {
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
-    res .send(JSON.stringify({ oky: true, name: 'drift-krali-mp', port: PORT, rooms: roomList(), players: [...rooms.values()].reduce((s, r"�=> s + r.players.size, 0), tick, uptime: Math.round((Date.now() - started) / 1000), version: 1 }));
+    res.end(JSON.stringify({ ok: true, name: 'drift-krali-mp', port: PORT, rooms: roomList(), players: [...rooms.values()].reduce((s, r) => s + r.players.size, 0), tick, uptime: Math.round((Date.now() - started) / 1000), version: 1 }));
     return;
   }
-  if (url.pathname === '/')  { res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Drift Kralı MP relay. WebSocket: ws://host:' + PORT + '/?room=NAME&name=ALIAS&car=s13&color=%23c1121f  |  GET /status'); return; }
-  res.writehead(404); res.end();
-}
+  if (url.pathname === '/') { res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Drift Kralı MP relay. WebSocket: ws://host:' + PORT + '/?room=NAME&name=ALIAS&car=s13&color=%23c1121f  |  GET /status'); return; }
+  res.writeHead(404); res.end();
+});
 
-const wss = new WebSocketServer({ server: server, maxPayload: MAX_MSG });
+const wss = new WebSocketServer({ server, maxPayload: MAX_MSG });
 wss.on('connection', (ws, req) => {
   const { room: roomId, name, car, color } = sanitizeParams(req.url);
   let room = rooms.get(roomId);
@@ -182,9 +181,7 @@ setInterval(() => {
   for (const [id, room] of rooms) {
     if (room.players.size === 0 && room.emptyAt && now - room.emptyAt > ROOM_EMPTY_TTL) { rooms.delete(id); log('room removed', id); }
   }
-  for (const room of rooms.values()) for (const p of room.players.values()) {
-    if (p.ws.readyState !== 1) leave(p);
-  }
+  for (const room of rooms.values()) for (const p of room.players.values()) { if (p.ws.readyState !== 1) leave(p); }
 }, 5000).unref();
 
 server.listen(PORT, () => { log('Drift Kralı MP sunucusu hazır: ws://localhost:' + PORT + '  (status: http://localhost:' + PORT + '/status)'); });
